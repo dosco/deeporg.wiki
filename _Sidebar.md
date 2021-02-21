@@ -1,3 +1,5 @@
+[[link]]
+
 ## Documentation
 
 [Get Started](https://graphjin.com/docs/start)
