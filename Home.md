@@ -34,24 +34,24 @@ GraphJin works out of the box with these databases. No config needed, GraphJin w
 
 **Auto learns database tables and relationships** -- No need to fiddle with configs unless needed. GraphJin will automatically figure our your database schema and relationships so you can instantly start querying or updating the database with GraphQL. Have a database then get up and running in seconds.
 
-**Role and Attribute-based access control** -- 
+**Role based access control** -- Allows you to configure access control filters and rules based on roles assigned to signed-in users. Roles can be defined based on attributes of the user with a role query. This allows for infinite flexibility with access control and query generation.
+
+**Full-text search** -- Your database has powerful full-text search capabilities. GraphJin makes it easy to leverage this using the `search` query argument. We save you the trouble of running and managing additional search infrastructure by just using your existing database for it.
+
+**JWT Authentication** -- JSON Web Tokens (JWT) is now considered the gold standard for access-control. GraphJin supports this out of the box and even supports integration with auth providers like Auth0 and Firebase.
+ 
+**Join with Remote REST API** -- Super easy to plugin your own custom resolver to join your query response from the database with data in another remote service like a REST endpoint, Redis or another database. Build-in resolver to join data with data from Remote REST APIs. For example join your user data with their payment information from Stripe. 
+
+**Ruby-on-Rails Support** -- Can decode and use Rails cookies making it easy to run GraphJin along side your existing Rails app as a high-performance GraphQL API. It can also integrate with Rails cookie stores like Redis, Memcache, etc
 
 
-- Opaque cursor-based efficient pagination
-- Full-text search and aggregations
-- JWT tokens supported (Auth0, etc)
-- Join database queries with remote REST APIs
-- Also works with existing Ruby-On-Rails apps
-- Rails authentication supported (Redis, Memcache, Cookie)
-- A simple config file
-- High performance Go codebase
-- Tiny docker image and low memory requirements
-- Fuzz tested for security
-- Database migrations tool
-- Database seeding tool
-- OpenCensus Support: Zipkin, Prometheus, X-Ray, Stackdriver
-- API Rate Limiting
-- Highly scalable and fast
+**High performance Go codebase** -- Built with Go a new high-performance language created by Google for cloud applications. Popular applications like the Kubernetes framework and CockroachDB are also built in Go. GraphJin runs at almost native speeds with tiny memory requirements. It can be run almost anywhere on almost any operating system or cpu architecture. Additional very fast startup times makes it an ideal service to run in scale-to-zero cloud environments like AWS Lambda, Google App Engine and Cloud Run.
+
+**Database Migrations and Seeding** -- Built in support for creating and managing database migrations and seeding. A built in javascript interpreter allows you to write seed scripts in Javascript to help make it easier for developers to populate the database with fake data to aide in development.
+
+**A simple config file** -- When more customization is needed it can be done with a simple yaml config file.
+
+**Request Tracing and Rate Limiting** -- Support for popular request tracing frameworks like Zipkin, Prometheus, AWS X-Ray, Google Stackdriver and OpenCensus. Built in rate-limiter to prevent endpoint abuse.
 
 ## Documentation
 
