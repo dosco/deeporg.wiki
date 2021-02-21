@@ -1,4 +1,4 @@
-GraphJin can be used as a library in an already existing project. The best part is that your API need not even be a GraphQL one. You can simply use GraphJin as an alternative to a GO ORM library or directly writing SQL. The following code is just a simple example:
+GraphJin can be used as a library in an already existing project. The best part is that your API need not even be a GraphQL one. You can simply use GraphJin as an alternative to a GO ORM library or directly writing SQL. The following code is just a simple example for more detailed working examples checkout the GoDoc [https://pkg.go.dev/github.com/dosco/graphjin/core](https://pkg.go.dev/github.com/dosco/graphjin/core#pkg-examples)
 
 ```go
 package main
