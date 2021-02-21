@@ -49,9 +49,10 @@ GraphJin works out of the box with these databases. No config needed, GraphJin w
 
 **Database Migrations and Seeding** -- Built in support for creating and managing database migrations and seeding. A built in javascript interpreter allows you to write seed scripts in Javascript to help make it easier for developers to populate the database with fake data to aide in development.
 
-**A simple config file** -- When more customization is needed it can be done with a simple yaml config file.
 
 **Request Tracing and Rate Limiting** -- Support for popular request tracing frameworks like Zipkin, Prometheus, AWS X-Ray, Google Stackdriver and OpenCensus. Built in rate-limiter to prevent endpoint abuse.
+
+**A simple config file** -- When more customization is needed it can be done with a simple yaml config file.
 
 ## Documentation
 
