@@ -26,14 +26,17 @@ This compiler is what sits at the heart of GraphJin, with layers of useful funct
 **Works with Postgres, MySQL8 and Yugabyte DB** --
 GraphJin works out of the box with these databases. No config needed, GraphJin will auto discover database schema and relation ships and you can instantly start trying queries.
 
-**Queries and Mutations** --
-Support for complex nested queries and mutations. Say your building a blogging app, fetch the blog posts, comments, votes, users who commented, etc all with a single query. GraphJin will internally generate a single lighting fast query to fetch all this data for you.
+**Queries and Mutations** -- Support for complex nested queries and mutations. Building a blogging app, fetch the blog posts, comments, votes, users who commented, etc do all this with a single query. GraphJin will internally generate a single lighting fast query to fetch all this data for you.
+
+**Realtime updates with subscriptions** -- You can subscribe to a queries with the GraphQL `subscription` operation. You'll get an instant updated result for the query anytime anything related to that query changes. A use-case for this could be to watch for new comments on some content and live update the ui. This feature is implemented to be highly scalable, tens of thousands of subscribers will result only a couple queries to the database.
+
+**Build infinite scroll** -- Paginating (fetching new rows) using a cursor is a very efficient way to build features like infinite scroll. When combined with subscriptions the cursor will be auto-updated to fetch only new rows.
+
+**Auto learns database tables and relationships** -- No need to fiddle with configs unless needed. GraphJin will automatically figure our your database schema and relationships so you can instantly start querying or updating the database with GraphQL. Have a database then get up and running in seconds.
+
+**Role and Attribute-based access control** -- 
 
 
-- Realtime updates with subscriptions
-- Build infinite scroll, feeds, nested comments, etc
-- Auto learns database tables and relationships
-- Role and Attribute-based access control
 - Opaque cursor-based efficient pagination
 - Full-text search and aggregations
 - JWT tokens supported (Auth0, etc)
