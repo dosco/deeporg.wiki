@@ -9,67 +9,6 @@
 
 GraphJin gives you a high performance GraphQL API without you having to write any code. GraphQL is automagically compiled into an efficient SQL query. Use it either as a library or a standalone service.
 
-## Using it as a service
-
-```bash
-go get github.com/dosco/graphjin
-graphjin new <app_name>
-
-cd <app_name>
-docker-compose run api db:setup
-docker-compose up
-```
-
-## Using it in your own code
-
-```console
-go get github.com/dosco/graphjin/core
-```
-
-```golang
-package main
-
-import (
-  "context"
-  "database/sql"
-  "fmt"
-  "log"
-
-  "github.com/dosco/graphjin/core"
-  _ "github.com/jackc/pgx/v4/stdlib"
-)
-
-func main() {
-  db, err := sql.Open("pgx", "postgres://postgres:@localhost:5432/example_db")
-  if err != nil {
-    log.Fatal(err)
-  }
-
-  sg, err := core.NewGraphJin(nil, db)
-  if err != nil {
-    log.Fatal(err)
-  }
-
-  query := `
-    query {
-      posts {
-      id
-      title
-    }
-  }`
-
-  ctx := context.Background()
-  ctx = context.WithValue(ctx, core.UserIDKey, 1)
-
-  res, err := sg.GraphQL(ctx, query, nil)
-  if err != nil {
-    log.Fatal(err)
-  }
-
-  fmt.Println(string(res.Data))
-}
-```
-
 ## About GraphJin
 
 After working on several products through my career I found that we spend way too much time on building API backends. Most APIs also need constant updating, and this costs time and money.
@@ -84,8 +23,13 @@ This compiler is what sits at the heart of GraphJin, with layers of useful funct
 
 ## Features
 
-- Works with Postgres, MySQL8 and Yugabyte DB
-- Complex nested queries and mutations
+**Works with Postgres, MySQL8 and Yugabyte DB** --
+GraphJin works out of the box with these databases. No config needed, GraphJin will auto discover database schema and relation ships and you can instantly start trying queries.
+
+**Queries and Mutations** --
+Support for complex nested queries and mutations. Say your building a blogging app, fetch the blog posts, comments, votes, users who commented, etc all with a single query. GraphJin will internally generate a single lighting fast query to fetch all this data for you.
+
+
 - Realtime updates with subscriptions
 - Build infinite scroll, feeds, nested comments, etc
 - Auto learns database tables and relationships
