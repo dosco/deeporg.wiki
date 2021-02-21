@@ -128,7 +128,3 @@ conf.AddRoleTable("user", "table_name", core.Insert{
 ...
 
 ```
-
-::: note
-If you're using a Postgres schema other than the default `public` then in addition to setting the `DBSchema` config param you also have to set the `search_path` runtime parameter on the DB connection itself. https://github.com/dosco/graphjin/issues/134#issuecomment-659562003
-:::
