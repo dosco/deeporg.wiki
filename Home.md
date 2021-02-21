@@ -21,6 +21,8 @@ Having worked with compilers before I saw this as a compiler problem. Why not bu
 
 This compiler is what sits at the heart of GraphJin, with layers of useful functionality around it like authentication, remote joins, rails integration, database migrations, and everything else needed for you to build production-ready apps with it.
 
+With GraphJin your web and mobile development team can instantly start building and have full-control over the queries they need to fetch the data they want. No more waiting on someone to build the API GraphJin will do it for you and it's faster, more efficient and more secure. 
+
 ## Features
 
 **Works with Postgres, MySQL8 and Yugabyte DB** --
