@@ -23,6 +23,85 @@ This compiler is what sits at the heart of GraphJin, with layers of useful funct
 
 With GraphJin your web and mobile development team can instantly start building and have full-control over the queries they need to fetch the data they want. No more waiting on someone to build the API GraphJin will do it for you and it's faster, more efficient and more secure. 
 
+## Build APIs in 5 minutes
+
+Image you are building a blogging platform and your web and mobile apps need a users profile page. On this page you need his profile information like first and last name and a picture along with all his blog posts, their tags, comments, the comment authors information, etc, etc. Normally you'd have to build an API for this and write a complex SQL query to fetch all their data from the database then write the code to munge it into a JSON response and continue bug fix and maintain this. Also keep in mind this is just a single API you probably needs hundreds more for the whole app.
+
+With GraphJin all you have to do is write the simple GraphQL query for this data like below and you'll instantly get what you need back in the response. GraphJin will do the work including use the most efficient SQL to give you lighting fast performance.
+
+```graphql
+query {
+  users(id: 5) {
+    id
+    first_name
+    last_name
+    picture_url
+    posts(first: 20, order_by: { score: desc }) {
+      slug
+      title
+      created_at
+      votes_total
+      votes {
+        created_at
+      }
+      authors {
+        id
+        name
+      }
+      tags {
+        id
+        name
+      }
+      comments {
+        authors {
+           id
+           name
+        }
+        body_text
+    }
+    posts_cursor
+  }
+}
+```
+
+The result
+
+```json
+{
+  "data": {
+    "user": {
+      "id": 5,
+      "threads": [
+        {
+          "id": 1,
+          "title": "This is a sample tite for this thread.",
+          "topics": [
+            {
+              "id": 3,
+              "name": "CloudRun"
+            }
+          ]
+        }]
+      },
+      "posts": [
+        {
+          "id": 1477,
+          "body": "These are some example contents for this post.",
+          "slug": "monitor-negotiate-store-1476",
+          "votes": [],
+          "author": {
+            "id": 5,
+            "email": "jordanecruickshank@ferry.io"
+          },
+          "created_at": "2020-05-13T13:51:21.729501"
+        },
+        ...
+      ],
+      "posts_cursor": "a8d4j2k9d83dy373hd2nskw2sjs8"
+  }
+}
+```
+
 ## Features
 
 **Works with Postgres, MySQL8 and Yugabyte DB** --
