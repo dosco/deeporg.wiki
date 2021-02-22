@@ -2,14 +2,24 @@ GraphJin can generate your initial app for you. The generated app will have conf
 
 You can then add your database schema to the migrations, maybe create some seed data using the seed script and launch GraphJin. You're now good to go and can start working on your UI frontend in React, Vue or whatever.
 
-### Install GraphJin
+## 1. Quick Install
 
-```bash
-# Download and install GraphJin. You will need Go 1.14 or above
+Mac (Homebrew)
+```
+brew install dosco/graphjin/graphjin
+```
+
+Ubuntu (Snap)
+```
+sudo snap install --classic goreleaser
+```
+
+Go Install
+```
 go get github.com/dosco/graphjin
 ```
 
-### Create new app.
+### 2. Create New API
 
 ```bash
 # Create a new app and change to it's directory
