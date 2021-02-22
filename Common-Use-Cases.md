@@ -1,6 +1,8 @@
 In most cases GraphJin will discover and learn the relationship graph within your database automatically. It does this using `Foreign Key` relationships that you have defined in your database schema.
 
-**Fetch lastest 10 products and their owners**
+## Top Most Common
+
+#### Fetch lastest 10 products and their owners
 
 ```graphql
 query {
@@ -16,8 +18,58 @@ query {
 
 ```
 
+#### Use Fragments for Common Data
 
-### With No Foreign Keys
+```graphql
+query getUser {
+  users(order_by: { created_at: desc }, limit: 5) {
+    ...User
+  }
+}
+
+fragment User on users {
+  id
+  email
+  full_name
+  created_at
+  category_counts {
+    category {
+      id
+      name
+    }
+    count
+  }
+}
+
+```
+
+#### Recursive Queries
+
+These are common for nested tables like with comments referrencing other comments in reply threads.
+
+```sql
+CREATE TABLE comments (
+  id BIGSERIAL PRIMARY KEY,
+  body TEXT CHECK (length(body) > 1 AND length(body) < 200),
+  commenter_id BIGINT REFERENCES users(id),
+  reply_to_id BIGINT REFERENCES comments(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ
+);
+```
+
+```graphql
+query {
+  comments {
+    id
+    comments(find: "parents") {
+      id
+    }
+  }
+}
+```
+
+#### With No Foreign Keys
 
 The below configs are only needed in special cases such as when you don't use foreign keys or when you want to create a relationship between two tables where a foreign key is not defined or cannot be defined.
 
