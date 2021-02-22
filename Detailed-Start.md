@@ -18,11 +18,29 @@ docker-compose up
 
 ## Install GraphJin
 
-```console
+### 1. Quick Install
+
+Mac (Homebrew)
+```
+brew install dosco/graphjin/graphjin
+```
+
+Ubuntu (Snap)
+```
+sudo snap install --classic graphjin
+```
+
+Debian and Redhat ([releases](https://github.com/dosco/graphjin/releases))
+```
+Download the .deb or .rpm from the releases page and install with dpkg -i and rpm -i respectively.
+```
+
+Go Install
+```
 go get github.com/dosco/graphjin
 ```
 
-## Create the app
+### 2. Create a new API
 
 Let's call our app Webshop.
 
