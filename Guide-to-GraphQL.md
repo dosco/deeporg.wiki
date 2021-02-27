@@ -37,7 +37,7 @@ query {
       id
     }
     owner {
-     id
+      id
     }
 }
 ```
