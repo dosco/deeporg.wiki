@@ -27,6 +27,23 @@ query {
 }
 ```
 
+When fetching multiple related queries you can use the name of the foreign key column (minus the `_id` suffix or `id_` prefix) as the selector name. For example if a table `products` had two foreign key columns `user_id` and `owner` both pointing to `users` then you would write the query as follows.
+
+```graphql
+query {
+  products {
+    id
+    user {
+      id
+    }
+    owner {
+     id
+    }
+}
+```
+
+
+
 ### Fetching data
 
 To fetch a specific `product` by it's ID you can use the `id` argument. The real name id field will be resolved automatically so this query will work even if your id column is named something like `product_id`.
