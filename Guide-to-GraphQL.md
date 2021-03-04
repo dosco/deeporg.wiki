@@ -1,9 +1,11 @@
 GraphQL (GQL) is a simple query syntax that's fast replacing REST APIs. GQL is great since it allows web developers to fetch the exact data that they need without depending on changes to backend code. Also if you squint hard enough it looks a little bit like JSON :smiley:
 
-The below query will fetch an `users` name, email and avatar image (renamed as picture). If you also need the users `id` then just add it to the query.
+### Simple Queries
+
+The below query will fetch an `users` name, email and avatar image (renamed as picture). If you also need the users `id` then just add it to the query. This query is also called a **Named Query** where the name is `getUsers` only named queries are saved to the allow list and allowed in production. If you're just trying out queries don't use a name.
 
 ```graphql
-query {
+query getUsers {
   users {
     full_name
     email
@@ -82,7 +84,7 @@ query {
     }
   }
 }
-
+```
 
 ```graphql
 query {
