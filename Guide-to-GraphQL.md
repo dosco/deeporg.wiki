@@ -96,7 +96,7 @@ query {
 ```
 
 
-### Fetching data
+### Fetching by ID and Full-text search
 
 To fetch a specific `product` by it's ID you can use the `id` argument. The real name id field will be resolved automatically so this query will work even if your id column is named something like `product_id`.
 
