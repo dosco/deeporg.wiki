@@ -77,7 +77,7 @@ query {
 query {
   users(id: "1") {
     id
-        user_followers {
+    user_followers {
       follower {
         id
       }
