@@ -42,6 +42,49 @@ query {
 }
 ```
 
+When join tables (like below) are used to connect two tables for example `users` are connected to `users` though a `user_followers` join table the queries can be written as follows. All three variations would work.
+
+```sql
+CREATE TABLE user_followers (
+    user_id bigint REFERENCES users(id),
+    follower_id bigint REFERENCES users(id)
+);
+```
+
+```graphql
+query {
+  users(id: "1") {
+    id
+    follower {
+      id
+    } 
+  }
+}
+```
+
+```graphql
+query {
+  users(id: "1") {
+    id
+        user_followers {
+      follower {
+        id
+      }
+    }
+  }
+}
+
+
+```graphql
+query {
+  users(id: "1") {
+    id
+    follower @through(table: "user_followers") {
+      id
+    } 
+  }
+}
+```
 
 
 ### Fetching data
