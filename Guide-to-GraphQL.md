@@ -29,6 +29,15 @@ query {
 
 When fetching multiple related queries you can use the name of the foreign key column (minus the `_id` suffix or `id_` prefix) as the selector name. For example if a table `products` had two foreign key columns `user_id` and `owner` both pointing to `users` then you would write the query as follows.
 
+```sql
+CREATE TABLE products (
+    id BIGSERIAL PRIMARY KEY,
+    name text,
+    user_id bigint REFERENCES users(id),
+    owner_id bigint REFERENCES users(id)
+);
+```
+
 ```graphql
 query {
   products {
