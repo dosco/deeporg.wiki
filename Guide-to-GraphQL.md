@@ -157,6 +157,44 @@ query {
 }
 ```
 
+### Dynamic Sorting
+
+Soemtimes you need multiple sort orders on a table that can be selected dynamically client side. To implement this you can use a variable with the `order_by` argument. You first have to add the valid sort orders under the `order_by` field for a table in the config. For example once added to the config the keys (`price_and_id` or `just_id`) can then be used as the values for the variable used with the `order_by` argument in your GraphQL. 
+
+__Config File:__
+
+```yaml
+tables:
+  - name: products
+      columns:
+        - name: category_ids
+          related_to: categories.id
+      order_by:
+        price_and_id: [ "price desc", "id asc" ]
+        just_id: [ "id asc" ]
+```
+
+__GraphQL Query:__
+
+```graphql
+query getProducts {
+  products(order_by: $order) {
+    id
+    name
+    price
+  }
+}
+```
+
+__GraphQL Variables:__
+
+```json
+{
+  "order": "price_and_id"
+}
+```
+
+
 ### Filtering
 
 GraphJin supports complex queries where you can add filters, ordering, offsets and limits on the query. For example the below query will list all products where the price is greater than 10 and the id is not 5.
