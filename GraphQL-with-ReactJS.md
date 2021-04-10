@@ -15,7 +15,7 @@ import { ApolloClient, ApolloProvider } from "@apollo/client";
 const client = new ApolloClient({ uri: `/api/v1/graphql` });
 ```
 
-### Alternatively a more advanced client with caching and automatic persisted queries
+### Or a client with caching and automatic persisted queries
 
 ```jsx title="App.js"
 import { ApolloClient, ApolloProvider, InMemoryCache, HttpLink } from "@apollo/client";
