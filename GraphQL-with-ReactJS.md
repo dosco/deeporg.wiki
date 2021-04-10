@@ -6,7 +6,7 @@ This library contains react hooks `useQuery`, `useMutation`, `useLazyQuery`, etc
 npm install @apollo/client graphql
 ```
 
-### Creating a client
+### Creating a quick simple client
 
 ```jsx title="App.js"
 import React from "react";
@@ -15,21 +15,21 @@ import { ApolloClient, ApolloProvider } from "@apollo/client";
 const client = new ApolloClient({ uri: `/api/v1/graphql` });
 ```
 
-### Or a client with caching enabled
+### Alternatively a more advanced client with caching and automatic persisted queries
 
 ```jsx title="App.js"
-import React from "react";
-import { ApolloClient, ApolloProvider, InMemoryCache } from "@apollo/client";
+import { ApolloClient, ApolloProvider, InMemoryCache, HttpLink } from "@apollo/client";
+import { createPersistedQueryLink } from "@apollo/client/link/persisted-queries";
+import { sha256 } from 'crypto-hash';
 
-// Enable GraphQL caching really speeds up your app
-const cache = new InMemoryCache({
-  freezeResults: true,
+let cache = await setupCache();
+let httpLink = new HttpLink({ uri: "/api/v1/graphql" })
+let link = createPersistedQueryLink({ useGETForHashedQueries: true, sha256 }).concat(httpLink);
 
-  // Set `dataIdFromObject` id is not called `id`
-  // dataIdFromObject: obj => { return obj.slug }
+const client = new ApolloClient({
+  cache,
+  link
 });
-
-const client = new ApolloClient({ uri: `/api/v1/graphql`, cache: cache });
 ```
 
 ### Use the client in components to query for data
