@@ -32,7 +32,11 @@ graphjin new blog
 
 cd blog
 
-# Setup the app database and seed it with fake data.
+# Create the app database
+# Docker compose will start a Postgres database for your app
+docker-compose run api db:create
+
+# Run migrations and seed it with fake data.
 # Docker compose will start a Postgres database for your app
 docker-compose run api db:setup
 
