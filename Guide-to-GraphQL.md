@@ -315,12 +315,13 @@ query {
 
 ### Directives
 
-| Directive    | Arguments | Description                                                     |
-|--------------|-----------|-----------------------------------------------------------------|
-| @skip        | if: $var  | Skip this query selector when the `if` variable is true         |
-| @include     | if: $var  | Include this query selector only when the `if` variable is true |
-| @not_related |           | Tells the compiler to not relate this selector to its parent    |
-| @through     | table: "" | Tells the compiler which join table it should use for selector  |
+| Directive    | Arguments                   | Description                                                     |
+|--------------|-----------------------------|-----------------------------------------------------------------|
+| @skip        | if: $var                    | Skip this query selector when the `if` variable is true         |
+| @include     | if: $var                    | Include this query selector only when the `if` variable is true |
+| @cacheControl| maxAge: 500, scope: private | Sets the HTTP Cache-Control headers for APQ Get requests        |
+| @notRelated  |                             | Tells the compiler to not relate this selector to its parent    |
+| @through     | table: ""                   | Tells the compiler which join table it should use for selector  |
 
 
 `@through(table: "name")` is to be used when there are multiple join tables that create a path between a child and parent in a nested query, this directive will tell the SQL compiler which of the through tables (join tables) to use for this relationship.
