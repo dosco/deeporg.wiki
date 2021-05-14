@@ -21,6 +21,7 @@ telemetry:
     sample: 0.2
     include_query: false
     include_params: false
+    exclude_health_check: false
 ```
 
 **debug**: Enabling debug enables an embedded web ui to test and debug tracing and metrics. This UI called `zPages` is provided by OpenCensus and will be made available on the `/telemetry` path. For more information on using `zPages` https://opencensus.io/zpages/. Remeber to disable this in production.
