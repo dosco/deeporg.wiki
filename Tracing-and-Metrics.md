@@ -39,6 +39,8 @@ telemetry:
 
 **include_params** Include the GraphJin SQL query parameters to the trace. Be careful with this setting in production it will it can potentially leak sensitive user information into tracing logs.
 
+**exclude_health_check** Exclude health check data from the trace. Health checking is frequent and traces collected for health endpoints can be noisy and expensive.
+
 ## Using Zipkin
 
 Zipkin is a really great open source request tracing project. It's easy to add to your current GraphJin app as a way to test tracing in development. Add the following to the GraphJin generated `docker-compose.yml` file. Also add `zipkin` in your current apps `depends_on` list. Once setup the Zipkin UI is available at http://localhost:9411
