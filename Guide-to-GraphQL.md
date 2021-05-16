@@ -319,7 +319,6 @@ query {
 |--------------|-----------------------------|-----------------------------------------------------------------|
 | @skip        | if: $var                    | Skip this query selector when the `if` variable is true         |
 | @include     | if: $var                    | Include this query selector only when the `if` variable is true |
-| @cacheControl| maxAge: 500, scope: private | Sets the HTTP Cache-Control headers for APQ Get requests        |
 | @notRelated  |                             | Tells the compiler to not relate this selector to its parent    |
 | @through     | table: ""                   | Tells the compiler which join table it should use for selector  |
 
@@ -341,8 +340,54 @@ query {
 ```
 
 :::info
-When super graph starts it builds an internal graph of all the related tables. Sometimes tables are not directly connected thought a foreign key but are connected two stops away though another table which people referr to as a join table. In this example if user and product had two seperate join tables maybe one for  purchased products and another for products you uploaded then you can use `@though` to specify which one to use to connect the tables together
+When super graph starts it builds an internal graph of all the related tables. Sometimes tables are not directly connected thought a foreign key but are connected two stops away though another table which people refer to as a join table. In this example if user and product had two separate join tables maybe one for  purchased products and another for products you uploaded then you can use `@though` to specify which one to use to connect the tables together
 :::
+
+### Special Directives
+
+| Directive    | Arguments                   | Description                                                     |
+|--------------|-----------------------------|-----------------------------------------------------------------|
+| @cacheControl| maxAge: 500, scope: private | Sets the HTTP Cache-Control headers for APQ Get requests        |
+| @script      | name: "test.js"             | Executes the Javascript scriping engine with this request       |
+
+Social directives are different from standard directives since they can only be applied to the operation and not GraphQL selectors. See the below example for how the `@cacheControl` directive is used. Script is used in a similar manner see the next section for how to use it.
+
+```
+query @cacheControl(maxAge: 500) {
+  users {
+    id
+  }
+}
+```
+
+### Adding business login with Javascript
+
+In addition to all the other amazing features in GraphJin it also contains a full featured Javascript scripting engine that can be used to include advanced business login with your GraphQL queries. 
+
+```
+query @script(name: "test.js") {
+  users(id: $id)  {
+    id
+    full_name
+    email
+  }
+}
+```
+
+You can specify a script with the `name` argument or if the name is not specified then a script with the same name as the GraphQL query is used. Within the script you can specify two functions. A `request` function to modify or validate variables passed to the GraphQL query. And a `response` function to modify or validate the response json. It's as easy as that.
+
+```js
+// ./config/scripts/test.js
+
+function request(vars) {
+  return { id: 2 };
+}
+
+function response(json) {
+  json.users[0].email = "u..@test.com"
+  return json;
+}
+```
 
 ### Recursive Queries
 
