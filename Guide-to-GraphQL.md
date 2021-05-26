@@ -384,10 +384,19 @@ function request(vars) {
 }
 
 function response(json) {
+  // directly change the response object
   json.users[0].email = "u..@test.com"
+
+  // or use data from a remote api
+  // let val = http.get("http://some-api-host/api")
+
+  // or use data from the database
+  // let val = graphql('query { users(id: 1) { id email } }')
+		
   return json;
 }
 ```
+
 
 ### Recursive Queries
 
