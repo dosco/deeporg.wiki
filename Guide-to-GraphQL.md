@@ -362,7 +362,7 @@ query @cacheControl(maxAge: 500) {
 
 ### Adding business login with Javascript
 
-In addition to all the other amazing features in GraphJin it also contains a full featured Javascript scripting engine that can be used to include advanced business login with your GraphQL queries. 
+In addition to all the other amazing features in GraphJin it also contains a full featured Javascript scripting engine that can be used to include advanced business logic with your GraphQL queries. 
 
 ```
 query @script(name: "test.js") {
@@ -400,7 +400,7 @@ function response(json) {
 
 ### Recursive Queries
 
-A common pattern one encouters if recursive relationships which is when a table references itself. A good example of this is threaded comments when a comment is a reply to a previous comment and that to a previous. Another example could be an employee table where an employee references another employee (his boss). This has previously been hard to work with but GraphJin makes it a breeze. This works with any table that has a foreign key relationship to itself. The `find` parameter controls the direction of the fetch which can either be `parents` or `children`.
+A common pattern one encounters if recursive relationships which is when a table references itself. A good example of this is threaded comments when a comment is a reply to a previous comment and that to a previous. Another example could be an employee table where an employee references another employee (his boss). This has previously been hard to work with but GraphJin makes it a breeze. This works with any table that has a foreign key relationship to itself. The `find` parameter controls the direction of the fetch which can either be `parents` or `children`.
 
 #### Given a comment fetch it's parent comments
 
@@ -436,7 +436,7 @@ query {
 ### Custom Functions
 
 Any function defined in the database like the below `add_five` that adds 5 to any number given to it can be used
-within your query. The one limitation is that it should be a function that only accepts a single argument. The function is used within you're GraphQL in similar way to how aggregrations are used above. Example below
+within your query. The one limitation is that it should be a function that only accepts a single argument. The function is used within you're GraphQL in similar way to how aggregations are used above. Example below
 
 ```grahql
 query {
@@ -461,7 +461,7 @@ $$ LANGUAGE plpgsql;
 
 In GraphQL mutations is the operation type for when you need to modify data. GraphJin supports the `insert`, `update`, `upsert` and `delete`. You can also do complex nested inserts and updates.
 
-When using mutations the data must be passed as variables since GraphJins compiles the query into an prepared statement in the database for maximum speed. Prepared statements are functions in your code that when called accept arguments and your variables are passed in as those arguments.
+When using mutations, the data must be passed as variables since GraphJins compiles the query into an prepared statement in the database for maximum speed. Prepared statements are functions in your code that when called accept arguments and your variables are passed in as those arguments.
 
 ### Insert
 
@@ -797,7 +797,7 @@ query {
 
 #### Cursor
 
-This is a powerful and highly efficient way to paginate a large number of results. Infact it does not matter how many total results there are this will always be lighting fast. You can use a cursor to walk forward or backward through the results. If you plan to implement infinite scroll this is the option you should choose.
+This is a powerful and highly efficient way to paginate a large number of results. Infact it does not matter how many total results there are this will always be lightning fast. You can use a cursor to walk forward or backward through the results. If you plan to implement infinite scroll this is the option you should choose.
 
 When going this route the results will contain a cursor value this is an encrypted string that you don't have to worry about just pass this back in to the next API call and you'll received the next set of results. The cursor value is encrypted since its contents should only matter to GraphJin and not the client. Also since the primary key is used for this feature it's possible you might not want to leak it's value to clients.
 
@@ -891,7 +891,7 @@ Variables (`$product_id`) and their values (`"product_id": 5`) can be passed alo
 and better client side code.
 
 ```javascript
-// Define the request object keeping the query and the variables seperate
+// Define the request object keeping the query and the variables separate
 var req = {
   query: "{ product(id: $product_id) { name } }",
   variables: { product_id: 5 },
