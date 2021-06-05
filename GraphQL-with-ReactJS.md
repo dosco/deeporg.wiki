@@ -67,7 +67,7 @@ In this example we create a component `UpdateUserProfile` displays a text input 
 
 ```jsx
 import React  from "react";
-import { gql, useQuery } from "@apollo/client";
+import { gql, useMutation } from "@apollo/client";
 
 const UpdateUserProfile = { id } => {
   const query = gql`
