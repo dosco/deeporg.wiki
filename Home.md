@@ -137,7 +137,7 @@ GraphJin works out of the box with these databases. No config needed, GraphJin w
 
 ## Documentation
 
-[Get Started](https://graphjin.com/docs/start)
+[Get Started](https://github.com/dosco/graphjin/wiki/Quick-Start)
 
 [Build APIs in 5 minutes with GraphJin](https://dev.to/dosco/build-high-performance-graphql-apis-in-5-minutes-with-graphjin-261o)
 
