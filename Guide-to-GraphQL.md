@@ -360,7 +360,7 @@ query @cacheControl(maxAge: 500) {
 }
 ```
 
-### Adding business login with Javascript
+### Adding business logic with Javascript
 
 In addition to all the other amazing features in GraphJin it also contains a full featured Javascript scripting engine that can be used to include advanced business logic with your GraphQL queries. 
 
