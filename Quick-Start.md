@@ -34,11 +34,11 @@ cd blog
 
 # Create the app database
 # Docker compose will start a Postgres database for your app
-docker-compose run api db:create
+docker-compose run api db create
 
 # Run migrations and seed it with fake data.
 # Docker compose will start a Postgres database for your app
-docker-compose run api db:setup
+docker-compose run api db setup
 
 # Finally launch GraphJin configured for your app
 docker-compose up
@@ -80,7 +80,7 @@ All the config files needed to configure GraphJin for your app are contained in 
 Easy database migrations is the most important thing when building products backend by a relational database. We make it super easy to manage and migrate your database.
 
 ```bash
-graphjin db:new create_users
+graphjin db new create_users
 > created migration 'config/migrations/101_create_users.sql'
 ```
 
