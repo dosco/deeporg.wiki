@@ -12,7 +12,7 @@ Below we explain how this example app was built and other details around useing 
 git clone https://github.com/dosco/graphjin.git
 
 cd graphjin/examples/webshop
-docker-compose run api db:setup
+docker-compose run api db setup
 docker-compose up
 ```
 
@@ -52,12 +52,12 @@ cd webshop
 ## Add a database schema
 
 ```console
-graphjin db:new users
-graphjin db:new products
-graphjin db:new sections
-graphjin db:new customers
-graphjin db:new purchases
-graphjin db:new notifications
+graphjin db new users
+graphjin db new products
+graphjin db new sections
+graphjin db new customers
+graphjin db new purchases
+graphjin db new notifications
 
 # delete the example migration
 rm -rf config/migrations/0_init.sql
@@ -174,7 +174,7 @@ for (i = 0; i < 100; i++) {
 This will create the database, run the migrations and the seed file. Once it's set up to reset use the `db:reset` command-line argument.
 
 ```console
-docker-compose run api db:setup
+docker-compose run api db setup
 ```
 
 ## Start the Webshop API
