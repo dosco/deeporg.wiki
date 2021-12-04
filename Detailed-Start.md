@@ -52,12 +52,12 @@ cd webshop
 ## Add a database schema
 
 ```console
-graphjin db new users
-graphjin db new products
-graphjin db new sections
-graphjin db new customers
-graphjin db new purchases
-graphjin db new notifications
+graphjin db migrate new users
+graphjin db migrate new products
+graphjin db migrate new sections
+graphjin db migrate new customers
+graphjin db migrate new purchases
+graphjin db migrate new notifications
 
 # delete the example migration
 rm -rf config/migrations/0_init.sql
