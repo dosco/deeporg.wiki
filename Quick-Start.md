@@ -80,7 +80,7 @@ All the config files needed to configure GraphJin for your app are contained in 
 Easy database migrations is the most important thing when building products backend by a relational database. We make it super easy to manage and migrate your database.
 
 ```bash
-graphjin db new create_users
+graphjin db migrate new create_users
 > created migration 'config/migrations/101_create_users.sql'
 ```
 
