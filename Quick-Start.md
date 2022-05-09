@@ -21,7 +21,7 @@ Download the .deb or .rpm from the releases page and install with dpkg -i and rp
 
 Go Install
 ```
-go get github.com/dosco/graphjin
+go install github.com/dosco/graphjin@latest
 ```
 
 ### 2. Create New API
