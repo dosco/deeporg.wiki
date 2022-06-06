@@ -113,7 +113,7 @@ GraphJin works out of the box with these databases. No config needed, GraphJin w
 
 **Build infinite scroll** -- Paginating (fetching new rows) using a cursor is a very efficient way to build features like infinite scroll. When combined with subscriptions the cursor will be auto-updated to fetch only new rows.
 
-**Auto learns database tables and relationships** -- No need to fiddle with configs unless needed. GraphJin will automatically figure our your database schema and relationships so you can instantly start querying or updating the database with GraphQL. Have a database then get up and running in seconds.
+**Auto learns database tables and relationships** -- No need to fiddle with configs unless needed. GraphJin will automatically figure out your database schema and relationships so you can instantly start querying or updating the database with GraphQL. Have a database then get up and running in seconds.
 
 **Role based access control** -- Allows you to configure access control filters and rules based on roles assigned to signed-in users. Roles can be defined based on attributes of the user with a role query. This allows for infinite flexibility with access control and query generation.
 
