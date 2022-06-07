@@ -294,9 +294,9 @@ SG_AUTH_JWT_PUBLIC_KEY_FILE
 
 ## YugabyteDB
 
-Yugabyte is an open-source, geo-distrubuted cloud-native relational DB that scales horizontally. GraphJin works with Yugabyte right out of the box. If you think you're data needs will outgrow Postgres and you don't really want to deal with sharding then Yugabyte is the way to go. Just point GraphJin to your Yugabyte DB and everything will just work including running migrations, seeding, querying, mutations, etc.
+YugabyteDB is an open-source, geo-distrubuted cloud-native relational DB that scales horizontally. GraphJin works with YugabyteDB right out of the box. If you think you're data needs will outgrow Postgres and you don't really want to deal with sharding then YugabyteDB is the way to go. Just point GraphJin to your Yugabyte DB and everything will just work including running migrations, seeding, querying, mutations, etc.
 
-To use Yugabyte in your local development flow just uncomment the following lines in the `docker-compose.yml` file that is part of your GraphJin app. Also remember to comment out the originl postgres `db` config.
+To use YugabyteDB in your local development flow just uncomment the following lines in the `docker-compose.yml` file that is part of your GraphJin app. Also remember to comment out the originl postgres `db` config.
 
 ```yaml
   # Postgres DB
@@ -305,7 +305,7 @@ To use Yugabyte in your local development flow just uncomment the following line
   #   ports:
   #     - "5432:5432"
 
-  #Standard config to run a single node of Yugabyte
+  #Standard config to run a single node of YugabyteDB
   yb-master:
     image: yugabytedb/yugabyte:latest
     container_name: yb-master-n1
@@ -339,13 +339,13 @@ To use Yugabyte in your local development flow just uncomment the following line
     depends_on:
       - yb-master
 
-  # Environment variables to point GraphJin to Yugabyte
+  # Environment variables to point GraphJin to YugabyteDB
   # This is required since it uses a different user and port number
   yourapp_api:
     image: dosco/graphjin:latest
     environment:
       GO_ENV: "development"
-      Uncomment below for Yugabyte DB
+      Uncomment below for YugabyteDB
       SG_DATABASE_PORT: 5433
       SG_DATABASE_USER: yugabyte
       SG_DATABASE_PASSWORD: yugabyte
