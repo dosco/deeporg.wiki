@@ -6,7 +6,7 @@ For this example we will create a web e-commerce store. This example app can be 
 
 ## Try the example app
 
-Below we explain how this example app was built and other details around useing GraphJin to make you more productive.
+Below we explain how this example app was built and other details around using GraphJin to make you more productive.
 
 ```console
 git clone https://github.com/dosco/graphjin.git
