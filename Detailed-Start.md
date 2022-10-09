@@ -12,8 +12,8 @@ Below we explain how this example app was built and other details around using G
 git clone https://github.com/dosco/graphjin.git
 
 cd graphjin/examples/webshop
-docker-compose run api db setup
-docker-compose up
+docker compose run api db setup
+docker compose up
 ```
 
 ## Install GraphJin
