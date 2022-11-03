@@ -36,8 +36,6 @@
 
 [GraphQL vs REST](https://dev.to/dosco/rest-vs-graphql-building-startups-in-2021-3k73)
 
-[GraphJin Videos](https://www.youtube.com/channel/UC7MrmhYCiVm6LrgLCZZo2zQ)
-
 ## Reach out
 
 We're happy to help you leverage GraphJin reach out if you have questions
